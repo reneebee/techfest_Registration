@@ -21,7 +21,9 @@ for i in range(num_participants):
 
 print("\nRegistered Participants:")
 for idx, p in enumerate(participants, start=1):
-    print(f"{idx}. {p['name']} - {p['track']}"
-
-
-
+    tracks = {p["track"] for p in participants}
+if len(tracks) < 2:
+    print("\nNot enough variety in tracks.")
+else:
+    print("\nTracks offered in this event:")
+    print(", ".join(tracks))
