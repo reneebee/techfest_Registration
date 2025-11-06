@@ -42,3 +42,12 @@ if duplicates:
         print(f"\nDuplicate name found: {name}")
 else:
     print("\nNo duplicate names.")
+
+summary = {}
+for p in participants:
+    track = p["track"]
+    summary[track] = summary.get(track, 0) + 1
+
+print("\nParticipants per track:")
+for track, count in summary.items():
+    print(f"{track}: {count}")
