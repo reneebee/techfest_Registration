@@ -27,3 +27,18 @@ if len(tracks) < 2:
 else:
     print("\nTracks offered in this event:")
     print(", ".join(tracks))
+
+seen_names = set()
+duplicates = set()
+
+for p in participants:
+    if p["name"] in seen_names:
+        duplicates.add(p["name"])
+    else:
+        seen_names.add(p["name"])
+
+if duplicates:
+    for name in duplicates:
+        print(f"\nDuplicate name found: {name}")
+else:
+    print("\nNo duplicate names.")
